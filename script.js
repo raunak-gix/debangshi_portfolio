@@ -79,6 +79,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const projectData = {
     '1': {
+      title: 'QuickStay – Hotel Booking Web Application',
+      category: 'React.js • Node.js • Express.js • MongoDB • Tailwind CSS • Clerk',
+      metric: 'Live - Vercel Deployment',
+      liveUrl: 'https://quickstay-mu-eight.vercel.app/',
+      summary: 'Developed a full-stack hotel and room booking platform featuring destination search, real-time room availability checks, Clerk user authentication, and an admin dashboard for hotel and room management.',
+      problem: 'Travelers need seamless destination search and live room availability checking, while hotel owners require an authenticated admin dashboard to manage listings, bookings, and automated confirmations.',
+      approach: [
+        'Built a responsive React.js and Tailwind CSS frontend with Clerk authentication and real-time room availability filtering.',
+        'Developed a Node.js, Express.js, and MongoDB backend with Cloudinary property image storage and RESTful booking APIs.',
+        'Integrated Stripe Checkout for online booking payments and Brevo for automated email confirmations, deploying both services on Vercel.'
+      ],
+      codeSnippet: `// Express.js Room Availability & Booking Endpoint
+export const checkRoomAvailability = async (req, res) => {
+  try {
+    const { room, checkInDate, checkOutDate } = req.body;
+    const conflictingBookings = await Booking.find({
+      room,
+      checkInDate: { $lte: checkOutDate },
+      checkOutDate: { $gte: checkInDate }
+    });
+
+    const isAvailable = conflictingBookings.length === 0;
+    res.json({ success: true, isAvailable });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};`
+    },
+    '2': {
       title: 'Weather Hub Application',
       category: 'HTML5 • CSS3 • JavaScript • Weather API',
       metric: 'Live - Vercel Deployment',
@@ -103,37 +132,6 @@ async function fetchWeatherData(city) {
   } catch (error) {
     showError('Please check city spelling and try again.');
   }
-}`
-    },
-    '2': {
-      title: 'Stopwatch Application',
-      category: 'HTML5 • CSS3 • JavaScript',
-      metric: 'Live - Vercel Deployment',
-      liveUrl: 'https://stopwatch-henna-seven.vercel.app/',
-      summary: 'Developed an interactive stopwatch application with start, pause, reset, and lap-time tracking functionality using JavaScript-based real-time controls.',
-      problem: 'Users needed a precise, responsive digital timer interface with real-time lap recording and instant control response.',
-      approach: [
-        'Implemented high-accuracy JavaScript timers for millisecond-level precision tracking.',
-        'Designed intuitive controls for Start, Pause, Reset, and dynamic Lap recording.',
-        'Rendered interactive lap tables showing split times and time differences with responsive layout styling.'
-      ],
-      codeSnippet: `// Stopwatch Timer Engine with Millisecond Precision
-let startTime = 0;
-let elapsedTime = 0;
-let timerInterval = null;
-let lapTimes = [];
-
-function startStopwatch() {
-  startTime = Date.now() - elapsedTime;
-  timerInterval = setInterval(() => {
-    elapsedTime = Date.now() - startTime;
-    displayFormattedTime(elapsedTime);
-  }, 10);
-}
-
-function recordLap() {
-  lapTimes.push(elapsedTime);
-  renderLapTableUI(lapTimes);
 }`
     },
     '3': {
